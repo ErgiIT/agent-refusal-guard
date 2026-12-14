@@ -1,9 +1,10 @@
 # agent-refusal-guard
 
 A small piece of code taken out of an Albanian-language AI phone agent I built and run
-in production. One of its lines makes outbound sales calls: live since October 2026,
+in production. One of its lines makes outbound sales calls: live since 25 November 2026,
 hundreds of calls a day. The real stack is LiveKit Agents,
-streaming speech-to-text, Claude Haiku 4.5, text-to-speech and a SIP trunk.
+streaming speech-to-text, Gemini Live for the replies (Claude Haiku 4.5 with
+text-to-speech takes over if Gemini fails) and a SIP trunk.
 
 This is an extracted sample, not the full system. The detector is the production code;
 everything around it (telephony, STT, TTS, the LLM) is replaced by a small interface and
@@ -44,7 +45,7 @@ than one more turn:
   is a goodbye (not the call-back question), and "I'm done with filtered water" is a no.
 
 The failing turns became permanent checks: the detector's cases are in the smoke suite
-that runs before every deploy (about 460 deterministic checks now), and the whole turns
+that runs before every deploy (about 740 deterministic checks now), and the whole turns
 are replay cases that run against the model after every prompt change.
 
 ## What's here
